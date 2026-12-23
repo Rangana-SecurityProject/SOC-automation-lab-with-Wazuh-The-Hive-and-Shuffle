@@ -1,1 +1,123 @@
 # SOC automation lab with Wazuh, The Hive and Shuffle 
+
+<img width="1119" height="644" alt="diagram (1)" src="https://github.com/user-attachments/assets/4957f72a-c3bb-46b0-830e-87cee5be80f9" />
+
+
+SOC Automation Lab: Cybersecurity Portfolio Project Topics
+
+Project Title: Building an Automated Security Operations Center (SOC) Using Wazuh, TheHive, and Shuffle SOAR
+
+## 1. Project Overview
+**Project Introduction**
+
+This project focuses on designing and implementing an **automated Security Operations Center (SOC) lab** using **Wazuh SIEM, TheHive, and Shuffle SOAR** to simulate real-world cybersecurity monitoring, threat detection, incident investigation, and automated response.
+
+The lab demonstrates how security technologies can be integrated to collect and analyze security logs, identify suspicious activities, automate incident response workflows, and manage security incidents efficiently.
+
+**Wazuh** serves as the central SIEM platform for security event collection, monitoring, and threat detection. **Shuffle SOAR** automates security workflows, including alert enrichment, incident creation, and response actions. **TheHive** provides a centralized platform for incident investigation, case management, and tracking security incidents throughout their lifecycle.
+
+The project aims to demonstrate practical SOC operations by integrating these technologies into an end-to-end security monitoring and incident response environment.
+
+
+**Project Objectives**
+**Scope of the SOC Automation Lab**
+**Technologies and Tools Used**
+
+
+## 2. SOC Lab Infrastructure Design
+**SOC Automation Architecture**
+**Infrastructure Network Diagram**
+**Virtual Machine Configuration**
+**Network Configuration and IP Addressing**
+**Hardware and Software Requirements**
+
+
+## 3. Wazuh SIEM Deployment and Configuration
+**Wazuh Manager Installation**
+**Wazuh Indexer and Dashboard Configuration**
+**Windows and Linux Agent Deployment**
+**Security Log Collection and Monitoring**
+**Custom Detection Rules and Alert Configuration**
+
+
+## 4. Threat Detection and Security Monitoring
+**Brute-Force Attack Detection**
+**Suspicious PowerShell Activity Detection**
+**Unauthorized Access Detection**
+**File Integrity Monitoring (FIM)**
+**Privilege Escalation Detection**
+**Suspicious Network Activity Monitoring**
+
+
+## 5. TheHive Incident Management Integration
+**TheHive Installation and Configuration**
+**Organization and User Management**
+**API Integration with Shuffle**
+**Automated Security Alert Creation**
+**Incident Classification and Prioritization**
+**Security Case Management and Investigation**
+
+
+## 6. Shuffle SOAR Deployment and Configuration
+**Shuffle SOAR Installation**
+**Webhook Configuration**
+**Wazuh and Shuffle Integration**
+**TheHive and Shuffle API Integration**
+**Automated Workflow Development**
+**Security Alert Enrichment**
+
+
+## 7. SOC Automation Playbook Development
+**Automated Brute-Force Attack Response**
+**Suspicious IP Address Reputation Verification**
+**Automated Incident Creation in TheHive**
+**Threat Intelligence Enrichment**
+**Automated Email Notifications**
+**Automated IP Blocking**
+**Incident Escalation and Response Workflows**
+
+
+## 8. End-to-End SOC Automation Workflow
+**Security Event Generation**
+**Log Collection Through Wazuh Agents**
+**Threat Detection and Alert Generation**
+**Alert Forwarding to Shuffle**
+**Automated Threat Intelligence Enrichment**
+**TheHive Incident Creation**
+**Automated Response and Analyst Investigation**
+**Incident Resolution and Case Closure**
+
+## 9. Attack Simulation and Validation
+**Brute-Force Attack Simulation**
+**Failed Login Attempt Testing**
+**Suspicious PowerShell Execution Testing**
+**File Integrity Modification Testing**
+**Alert Detection and Response Validation**
+**Automation Playbook Testing**
+
+
+## 10. SOC Monitoring and Incident Investigation
+**Wazuh Security Dashboard Analysis**
+**Security Alert Investigation**
+**Threat Intelligence Analysis**
+**Incident Timeline Reconstruction**
+**MITRE ATT&CK Technique Mapping**
+**Incident Documentation**
+
+
+
+
+## 11. Challenges and Troubleshooting
+Infrastructure Configuration Issues
+Wazuh Agent Connectivity Problems
+API Authentication Errors
+Webhook Integration Problems
+Shuffle Workflow Execution Failures
+Lessons Learned
+
+
+## 12. Project Conclusion
+Project Achievements
+Technical Skills Demonstrated
+Security Automation Benefits
+Future Improvements
