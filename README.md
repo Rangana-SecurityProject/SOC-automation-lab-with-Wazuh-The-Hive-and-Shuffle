@@ -3,9 +3,6 @@
 <img width="1119" height="644" alt="diagram (1)" src="https://github.com/user-attachments/assets/4957f72a-c3bb-46b0-830e-87cee5be80f9" />
 
 
-SOC Automation Lab: Cybersecurity Portfolio Project Topics
-
-Project Title: Building an Automated Security Operations Center (SOC) Using Wazuh, TheHive, and Shuffle SOAR
 
 ## 1. Project Overview
 **Project Introduction**
