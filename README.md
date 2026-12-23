@@ -1,1 +1,1 @@
-# -Monitor-and-triage-real-time-brute-force-attacks-with-Splunk-and-Wuzah-environments
+# SOC automation lab with Wazuh, The Hive and Shuffle 
