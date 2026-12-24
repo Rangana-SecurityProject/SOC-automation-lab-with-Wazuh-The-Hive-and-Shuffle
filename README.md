@@ -147,13 +147,57 @@ Configured a cloud-based Linux virtual machine using **Google Cloud Compute Engi
 
 
 
-## 11. Challenges and Troubleshooting
-Infrastructure Configuration Issues
-Wazuh Agent Connectivity Problems
-API Authentication Errors
-Webhook Integration Problems
-Shuffle Workflow Execution Failures
-Lessons Learned
+## 11. Challenges Encountered and Troubleshooting
+
+During the deployment of the **SOC Automation Lab using Wazuh SIEM, TheHive, and Google Cloud Platform (GCP)**, I encountered several technical challenges related to cloud infrastructure, SSH authentication, network security, package dependencies, and Java runtime compatibility.
+
+ **1. SSH Authentication Issues (Google Cloud)**
+
+- **Problem:** Encountered `Permission denied (publickey)` errors when attempting to connect to the cloud-hosted Linux virtual machines using Windows PowerShell.
+- **Root Cause:** Google Cloud OS Login was enabled, requiring SSH key authentication associated with the authorized Google account.
+- **Solution:** Installed and configured the Google Cloud CLI to establish authenticated SSH connections. Additionally, resolved a Windows PowerShell execution-policy restriction by using `gcloud.cmd` instead of `gcloud.ps1`.
+- **Outcome:** Successfully established secure SSH connectivity from Windows PowerShell to the Google Cloud virtual machine.
+
+ **2. Wazuh Dashboard Connectivity and HTTPS Configuration**
+
+- **Challenge:** Configuring network access to the Wazuh Dashboard hosted on Google Cloud.
+- **Troubleshooting:** Reviewed Google Cloud firewall settings, HTTPS traffic permissions, and the required TCP port `443`.
+- **Solution:** Configured HTTPS access settings and verified the Wazuh Dashboard endpoint.
+- **Outcome:** Successfully accessed the Wazuh Dashboard through the cloud-hosted server.
+
+ **3. TheHive Package Dependency Issues**
+
+- **Problem:** Encountered an `Unable to locate package` error while installing TheHive dependencies on Debian 13 (Trixie).
+- **Root Cause:** The required package was unavailable through the configured Debian package repositories.
+- **Solution:** Updated the package repositories and installed the remaining dependencies without the unavailable package.
+- **Outcome:** Successfully installed the required initial dependencies for TheHive.
+
+ **4. Java Installation and Repository Compatibility**
+
+- **Problem:** Java was not installed, and Java 11 and Java 17 packages were unavailable through the default Debian repositories.
+- **Root Cause:** The configured repositories did not provide the required Java versions.
+- **Solution:** Added the Amazon Corretto repository and installed both Java 11 and Java 17.
+- **Outcome:** Successfully installed the Java runtimes required for the planned Apache Cassandra and TheHive deployment.
+
+**5. Java Runtime Version Configuration**
+
+- **Problem:** The system automatically selected Java 17 as the default runtime, while Apache Cassandra 4.1 required Java 11.
+- **Troubleshooting:** Used `java -version` and `update-alternatives --config java` to identify the installed Java versions and default runtime.
+- **Solution:** Identified the required configuration to set Java 11 as the system default while retaining Java 17 for TheHive.
+- **Status:** Java installation completed successfully; final runtime configuration verification remains pending.
+
+---
+
+**Key Technical Skills Demonstrated**
+
+- **Cloud Infrastructure:** Google Cloud Compute Engine and Linux virtual machine administration.
+- **Network Security:** Firewall configuration, HTTPS connectivity, and SSH authentication.
+- **Linux Administration:** Debian package management, repository configuration, and dependency troubleshooting.
+- **Java Runtime Management:** Installing and managing multiple Java versions using Amazon Corretto.
+- **Security Monitoring:** Wazuh SIEM deployment and dashboard connectivity.
+- **Incident Response Infrastructure:** Preparing TheHive for centralized security incident management.
+- **Problem-Solving:** Diagnosing configuration errors and implementing practical troubleshooting solutions.
+
 
 
 ## 12. Project Conclusion
