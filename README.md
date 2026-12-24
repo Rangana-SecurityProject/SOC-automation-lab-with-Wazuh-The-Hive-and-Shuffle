@@ -151,52 +151,158 @@ Configured a cloud-based Linux virtual machine using **Google Cloud Compute Engi
 
 During the deployment of the **SOC Automation Lab using Wazuh SIEM, TheHive, and Google Cloud Platform (GCP)**, I encountered several technical challenges related to cloud infrastructure, SSH authentication, network security, package dependencies, and Java runtime compatibility.
 
- **1. SSH Authentication Issues (Google Cloud)**
+ ## Challenges Encountered and Troubleshooting
 
-- **Problem:** Encountered `Permission denied (publickey)` errors when attempting to connect to the cloud-hosted Linux virtual machines using Windows PowerShell.
-- **Root Cause:** Google Cloud OS Login was enabled, requiring SSH key authentication associated with the authorized Google account.
-- **Solution:** Installed and configured the Google Cloud CLI to establish authenticated SSH connections. Additionally, resolved a Windows PowerShell execution-policy restriction by using `gcloud.cmd` instead of `gcloud.ps1`.
-- **Outcome:** Successfully established secure SSH connectivity from Windows PowerShell to the Google Cloud virtual machine.
+During the deployment of my **SOC Automation Lab using Wazuh SIEM, TheHive, and Shuffle SOAR on Google Cloud Platform (GCP)**, I encountered several technical challenges involving cloud infrastructure, SSH authentication, Linux package management, Java compatibility, and service configuration.
 
- **2. Wazuh Dashboard Connectivity and HTTPS Configuration**
+### 1. SSH Authentication Failure
 
-- **Challenge:** Configuring network access to the Wazuh Dashboard hosted on Google Cloud.
-- **Troubleshooting:** Reviewed Google Cloud firewall settings, HTTPS traffic permissions, and the required TCP port `443`.
-- **Solution:** Configured HTTPS access settings and verified the Wazuh Dashboard endpoint.
-- **Outcome:** Successfully accessed the Wazuh Dashboard through the cloud-hosted server.
+**Problem:**
+- Encountered `Permission denied (publickey)` when connecting to Google Cloud virtual machines through Windows PowerShell.
+- Direct SSH connections using Linux usernames and the root account were unsuccessful.
 
- **3. TheHive Package Dependency Issues**
+**Root Cause:**
+- Google Cloud OS Login was enabled, requiring authorized SSH keys and appropriate account permissions.
 
-- **Problem:** Encountered an `Unable to locate package` error while installing TheHive dependencies on Debian 13 (Trixie).
-- **Root Cause:** The required package was unavailable through the configured Debian package repositories.
-- **Solution:** Updated the package repositories and installed the remaining dependencies without the unavailable package.
-- **Outcome:** Successfully installed the required initial dependencies for TheHive.
+**Solution:**
+- Installed and configured Google Cloud CLI.
+- Authenticated using the Google account associated with the cloud project.
+- Used `gcloud compute ssh` to establish an authenticated connection.
 
- **4. Java Installation and Repository Compatibility**
+**Outcome:** Successfully established SSH access to the cloud-hosted Linux server.
 
-- **Problem:** Java was not installed, and Java 11 and Java 17 packages were unavailable through the default Debian repositories.
-- **Root Cause:** The configured repositories did not provide the required Java versions.
-- **Solution:** Added the Amazon Corretto repository and installed both Java 11 and Java 17.
-- **Outcome:** Successfully installed the Java runtimes required for the planned Apache Cassandra and TheHive deployment.
+### 2. Windows PowerShell Execution Policy Restriction
 
-**5. Java Runtime Version Configuration**
+**Problem:**
+- Encountered a `PSSecurityException` because PowerShell blocked the execution of `gcloud.ps1`.
 
-- **Problem:** The system automatically selected Java 17 as the default runtime, while Apache Cassandra 4.1 required Java 11.
-- **Troubleshooting:** Used `java -version` and `update-alternatives --config java` to identify the installed Java versions and default runtime.
-- **Solution:** Identified the required configuration to set Java 11 as the system default while retaining Java 17 for TheHive.
-- **Status:** Java installation completed successfully; final runtime configuration verification remains pending.
+**Solution:**
+- Used `gcloud.cmd` instead of the PowerShell script to bypass the execution-policy restriction without modifying system security settings.
+
+**Outcome:** Successfully connected to the Google Cloud VM through Windows PowerShell.
+
+### 3. Wazuh Dashboard HTTPS Configuration
+
+**Challenge:**
+- Needed to configure HTTPS access to the Wazuh Dashboard hosted on Google Cloud.
+
+**Troubleshooting:**
+- Investigated Google Cloud firewall rules and HTTPS traffic permissions.
+- Checked the requirements for TCP port `443` and Wazuh Dashboard connectivity.
+
+**Outcome:** Established access to the cloud-hosted Wazuh Dashboard.
+
+### 4. TheHive Package Dependency Error
+
+**Problem:**
+- Encountered `Unable to locate package` while installing TheHive dependencies on Debian 13 (Trixie).
+
+**Solution:**
+- Updated the Debian package repositories.
+- Installed the remaining required dependencies without the unavailable package.
+
+**Outcome:** Successfully completed the initial dependency installation.
+
+### 5. Java Package Availability and Compatibility
+
+**Problem:**
+- Java was not installed on the Debian 13 virtual machine.
+- The required Java 11 and Java 17 packages were unavailable through the configured default repositories.
+
+**Solution:**
+- Added the Amazon Corretto package repository.
+- Successfully installed Java 11 and Java 17.
+- Used `update-alternatives` to investigate Java runtime selection.
+
+**Outcome:** Both required Java versions were installed successfully, with default runtime configuration identified as an important requirement for Cassandra.
+
+### 6. Apache Cassandra Repository Configuration
+
+**Challenge:**
+- Needed to configure an external Apache Cassandra repository because the required version was not available through the original package configuration.
+
+**Solution:**
+- Imported the Apache Cassandra GPG signing keys.
+- Configured the Cassandra 4.1 repository.
+- Updated APT package indexes and verified package availability.
+
+**Outcome:** Successfully configured the repository and identified Cassandra version `4.1.12` as the installation candidate.
+
+### 7. Apache Cassandra Installation and Verification
+
+**Challenge:**
+- Required a compatible Cassandra database to support TheHive incident and case management.
+
+**Solution:**
+- Installed Apache Cassandra 4.1.12.
+- Verified the package installation using `dpkg`.
+- Checked the Cassandra service using `systemctl`.
+
+**Outcome:** Successfully installed Cassandra 4.1.12 and confirmed that the service was running.
+
+### 8. Cassandra Memory Configuration
+
+**Challenge:**
+- Observed Cassandra consuming approximately 4.3 GB of RAM.
+- Identified the need to manage memory allocation before running Cassandra, Elasticsearch, and TheHive together.
+
+**Troubleshooting:**
+- Checked system memory availability using `free -h`.
+- Investigated Cassandra JVM heap settings.
+- Identified the recommended initial heap, maximum heap, and young-generation memory settings.
+
+**Status:** Memory requirements were assessed, with final JVM tuning and verification remaining part of the deployment process.
+
+### 9. Elasticsearch Repository Configuration
+
+**Problem:**
+- Encountered `Permission denied` when attempting to execute an Elasticsearch APT repository configuration file directly.
+
+**Root Cause:**
+- The `.list` configuration file was mistakenly treated as an executable command.
+
+**Solution:**
+- Used Linux file-reading commands to inspect the repository configuration.
+- Reviewed the Elasticsearch repository URL and signing-key configuration.
+
+**Outcome:** Improved understanding of Linux configuration files, repository management, and command execution.
+
+### 10. Elasticsearch Service Not Running
+
+**Problem:**
+- After installing Elasticsearch, the service status showed:
+
+`Active: inactive (dead)`
+
+**Root Cause:**
+- Elasticsearch was installed but had not been started and enabled as a system service.
+
+**Troubleshooting:**
+- Identified the inactive service using `systemctl status elasticsearch`.
+- Determined the required service startup and verification steps.
+
+**Status:** Elasticsearch startup and operational verification remain to be confirmed.
 
 ---
 
-**Key Technical Skills Demonstrated**
+##  Key Skills and Learning Outcomes
 
-- **Cloud Infrastructure:** Google Cloud Compute Engine and Linux virtual machine administration.
-- **Network Security:** Firewall configuration, HTTPS connectivity, and SSH authentication.
-- **Linux Administration:** Debian package management, repository configuration, and dependency troubleshooting.
-- **Java Runtime Management:** Installing and managing multiple Java versions using Amazon Corretto.
-- **Security Monitoring:** Wazuh SIEM deployment and dashboard connectivity.
-- **Incident Response Infrastructure:** Preparing TheHive for centralized security incident management.
+Through these challenges, I gained practical experience in:
+
+- **Google Cloud Platform:** Virtual machine deployment, networking, and cloud infrastructure management.
+- **SSH Security:** Public-key authentication, Google Cloud OS Login, and secure remote administration.
+- **Linux Administration:** Debian package management, system services, and troubleshooting.
+- **Repository Management:** Configuring APT repositories and GPG signing keys.
+- **Java Runtime Management:** Installing and managing Java 11 and Java 17 using Amazon Corretto.
+- **Database Administration:** Installing and verifying Apache Cassandra.
+- **Resource Management:** Monitoring system memory and investigating JVM heap allocation.
+- **SIEM and Incident Response Infrastructure:** Configuring Wazuh and preparing TheHive for centralized incident management.
 - **Problem-Solving:** Diagnosing configuration errors and implementing practical troubleshooting solutions.
+
+---
+
+
+
 
 
 
