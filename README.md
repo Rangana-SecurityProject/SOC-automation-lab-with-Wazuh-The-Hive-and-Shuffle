@@ -35,6 +35,9 @@ The project aims to demonstrate practical SOC operations by integrating these te
 
 <img width="1684" height="952" alt="image" src="https://github.com/user-attachments/assets/eaf9851a-1336-4f7f-8179-9ef83dbb1457" />
 
+<img width="1692" height="948" alt="image" src="https://github.com/user-attachments/assets/d11774b4-91f8-4ce0-b23d-8a22adf09e0d" />
+
+
 
 **Network Configuration and IP Addressing**
 **Hardware and Software Requirements**
