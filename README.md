@@ -26,12 +26,15 @@ The project aims to demonstrate practical SOC operations by integrating these te
 
 **Virtual Machine Configuration**
 
-### **Virtual Machine Configuration**
-
 - Created and configured a **Windows Virtual Machine** using **Oracle VirtualBox** to establish a controlled cybersecurity testing environment.
 - Downloaded and installed **Microsoft Sysmon (System Monitor)** to capture detailed Windows system activities and security-related events.
 - Downloaded and applied **Sysmon configuration files** to enhance event logging and monitor suspicious activities, including process creation, network connections, and other security-relevant events.
 - Prepared the virtual machine for **security monitoring, log analysis, and threat detection** as part of the SOC lab environment.
+
+<img width="1707" height="958" alt="image" src="https://github.com/user-attachments/assets/028abeeb-2795-4c26-a62e-f343f7dc2f18" />
+
+<img width="1684" height="952" alt="image" src="https://github.com/user-attachments/assets/eaf9851a-1336-4f7f-8179-9ef83dbb1457" />
+
 
 **Network Configuration and IP Addressing**
 **Hardware and Software Requirements**
