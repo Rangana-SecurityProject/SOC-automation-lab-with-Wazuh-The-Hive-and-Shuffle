@@ -46,7 +46,7 @@ The project aims to demonstrate practical SOC operations by integrating these te
 ## 3. Wazuh SIEM Deployment and Configuration
 
 
-### **Wazuh Server Deployment in Google Cloud**
+**Wazuh Server Deployment in Google Cloud**
 
 To establish a centralized security monitoring environment, I utilized **Google Cloud Platform (GCP)** to deploy a **Wazuh SIEM server** on a Linux-based virtual machine using Google Compute Engine with 4CPUs and 16GB RAM. This server is designed to collect, analyze, and monitor security events from connected endpoints, enabling real-time threat detection, log analysis, and security incident investigation.
 
@@ -56,10 +56,12 @@ The deployment provides the foundation for integrating **Wazuh, TheHive, and Shu
 
 (Google cloud CLI installed and SSH key configured to access servers from host machine)
 
-<img width="1876" height="505" alt="image" src="https://github.com/user-attachments/assets/5e8b4a54-09f2-4751-a484-e7d523824f8c" />
+<img width="1898" height="626" alt="image" src="https://github.com/user-attachments/assets/39462a37-1b8d-4b4c-8f14-b4de393015b3" />
 
 
+Enable HTTPS traffic from the server firewall for web interface access to the Wazuh server.
 
+<img width="1912" height="879" alt="image" src="https://github.com/user-attachments/assets/5209211a-35d6-40c8-8aa1-966903969214" />
 
 
 
