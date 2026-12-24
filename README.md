@@ -1,8 +1,5 @@
 # SOC automation lab with Wazuh, The Hive and Shuffle 
 
-<img width="1119" height="644" alt="diagram (1)" src="https://github.com/user-attachments/assets/4957f72a-c3bb-46b0-830e-87cee5be80f9" />
-
-
 
 ## 1. Project Overview
 **Project Introduction**
@@ -24,12 +21,25 @@ The project aims to demonstrate practical SOC operations by integrating these te
 ## 2. SOC Lab Infrastructure Design
 **SOC Automation Architecture**
 **Infrastructure Network Diagram**
+
+<img width="1119" height="644" alt="diagram (1)" src="https://github.com/user-attachments/assets/4957f72a-c3bb-46b0-830e-87cee5be80f9" />
+
 **Virtual Machine Configuration**
+
+### **Virtual Machine Configuration**
+
+- Created and configured a **Windows Virtual Machine** using **Oracle VirtualBox** to establish a controlled cybersecurity testing environment.
+- Downloaded and installed **Microsoft Sysmon (System Monitor)** to capture detailed Windows system activities and security-related events.
+- Downloaded and applied **Sysmon configuration files** to enhance event logging and monitor suspicious activities, including process creation, network connections, and other security-relevant events.
+- Prepared the virtual machine for **security monitoring, log analysis, and threat detection** as part of the SOC lab environment.
+
 **Network Configuration and IP Addressing**
 **Hardware and Software Requirements**
 
 
 ## 3. Wazuh SIEM Deployment and Configuration
+
+
 **Wazuh Manager Installation**
 **Wazuh Indexer and Dashboard Configuration**
 **Windows and Linux Agent Deployment**
