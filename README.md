@@ -46,13 +46,26 @@ The project aims to demonstrate practical SOC operations by integrating these te
 ## 3. Wazuh SIEM Deployment and Configuration
 
 
-**Wazuh Manager Installation**
+**Wazuh Server Installation**
+
+### **Wazuh Server Deployment in Google Cloud**
+
+### **Wazuh Server Deployment in Google Cloud**
+
+To establish a centralized security monitoring environment, I utilized **Google Cloud Platform (GCP)** to deploy a **Wazuh SIEM server** on a Linux-based virtual machine using Google Compute Engine with 4CPUs and 16GB RAM. This server is designed to collect, analyze, and monitor security events from connected endpoints, enabling real-time threat detection, log analysis, and security incident investigation.
+
+The deployment provides the foundation for integrating **Wazuh, TheHive, and Shuffle** to build an automated Security Operations Center (SOC) environment.
+
+<img width="1908" height="755" alt="image" src="https://github.com/user-attachments/assets/b81c7620-fb89-4ff5-a88a-2c3e7d28c392" />
+
+
+
 **Wazuh Indexer and Dashboard Configuration**
 **Windows and Linux Agent Deployment**
 **Security Log Collection and Monitoring**
 **Custom Detection Rules and Alert Configuration**
 
-
+/////////////////////////////////////////
 ## 4. Threat Detection and Security Monitoring
 **Brute-Force Attack Detection**
 **Suspicious PowerShell Activity Detection**
@@ -61,9 +74,18 @@ The project aims to demonstrate practical SOC operations by integrating these te
 **Privilege Escalation Detection**
 **Suspicious Network Activity Monitoring**
 
+/////////////////////////////////////////
+
 
 ## 5. TheHive Incident Management Integration
 **TheHive Installation and Configuration**
+
+
+Configured a cloud-based Linux virtual machine using **Google Cloud Compute Engine** to host **TheHive**, a security incident response platform. The environment is designed to support centralized incident management, alert investigation, case tracking, and automated incident response through integration with **Wazuh SIEM and Shuffle SOAR**.
+
+<img width="1911" height="761" alt="image" src="https://github.com/user-attachments/assets/f7688240-db5e-47c7-8f2b-e58b515b8f0a" />
+
+
 **Organization and User Management**
 **API Integration with Shuffle**
 **Automated Security Alert Creation**
