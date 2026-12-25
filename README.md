@@ -105,9 +105,11 @@ Configured a cloud-based Linux virtual machine using **Google Cloud Compute Engi
 
 Configure Cassandra.yml file listen_address, rpc_address and seed_provider to Hive public IP
 
+nano /etc/cassandra/cassandra.yaml 
 <img width="993" height="802" alt="image" src="https://github.com/user-attachments/assets/7a3a9b7c-7c1b-4eab-94aa-28e392b94dcf" />
 
 Configure elasticsearch.yml file and setup network host parameter to Hive Public IP
+nano /etc/elasticsearch/elasticsearch.yml 
 
 <img width="1366" height="863" alt="image" src="https://github.com/user-attachments/assets/1a2359a0-395e-40d8-be6c-a49fae92f065" />
 
@@ -121,7 +123,16 @@ Next, configure Hive. Verify access to users and groups to certain file path
 
 Changing owner to the hive
 
+chown -R thehive:thehive /opt/thp
 <img width="706" height="220" alt="image" src="https://github.com/user-attachments/assets/fd26ccf5-2756-47be-b9ed-9844280bb8cd" />
+
+
+Database and Index configuration
+
+nano /etc/thehive/application.conf 
+
+<img width="1522" height="863" alt="image" src="https://github.com/user-attachments/assets/8ea99246-ba32-459b-8282-9fe78d677da2" />
+
 
 
 
