@@ -91,7 +91,44 @@ Configured a cloud-based Linux virtual machine using **Google Cloud Compute Engi
 <img width="1911" height="761" alt="image" src="https://github.com/user-attachments/assets/f7688240-db5e-47c7-8f2b-e58b515b8f0a" />
 
 
-**Organization and User Management**
+**Prerequisites for TheHive Installation**
+
+- Configured SSH access.
+
+- Installed Debian dependencies.
+
+- Installed Java 11 and Java 17.
+
+- Installed Apache Cassandra 4.1.12.
+
+- Configured Elasticsearch's package repository and installed Elasticsearch.
+
+Configure Cassandra.yml file listen_address, rpc_address and seed_provider to Hive public IP
+
+<img width="993" height="802" alt="image" src="https://github.com/user-attachments/assets/7a3a9b7c-7c1b-4eab-94aa-28e392b94dcf" />
+
+Configure elasticsearch.yml file and setup network host parameter to Hive Public IP
+
+<img width="1366" height="863" alt="image" src="https://github.com/user-attachments/assets/1a2359a0-395e-40d8-be6c-a49fae92f065" />
+
+
+<img width="1899" height="836" alt="image" src="https://github.com/user-attachments/assets/3b70f279-f6b2-4438-b1d3-9a4a228f93c5" />
+
+
+Next, configure Hive. Verify access to users and groups to certain file path
+
+<img width="856" height="218" alt="image" src="https://github.com/user-attachments/assets/2a7d906a-1a66-4483-9962-ae806a491626" />
+
+Changing owner to the hive
+
+<img width="706" height="220" alt="image" src="https://github.com/user-attachments/assets/fd26ccf5-2756-47be-b9ed-9844280bb8cd" />
+
+
+
+
+
+
+
 **API Integration with Shuffle**
 **Automated Security Alert Creation**
 **Incident Classification and Prioritization**
