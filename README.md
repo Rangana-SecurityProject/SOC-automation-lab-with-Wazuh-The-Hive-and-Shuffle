@@ -67,6 +67,9 @@ Enable HTTPS traffic from the server firewall for web interface access to the Wa
 
 **Wazuh Indexer and Dashboard Configuration**
 **Windows and Linux Agent Deployment**
+<img width="1490" height="380" alt="image" src="https://github.com/user-attachments/assets/b46651f3-7cad-4f8c-8726-e78d748b0592" />
+
+
 **Security Log Collection and Monitoring**
 **Custom Detection Rules and Alert Configuration**
 
@@ -89,6 +92,7 @@ Enable HTTPS traffic from the server firewall for web interface access to the Wa
 Configured a cloud-based Linux virtual machine using **Google Cloud Compute Engine** to host **TheHive**, a security incident response platform. The environment is designed to support centralized incident management, alert investigation, case tracking, and automated incident response through integration with **Wazuh SIEM and Shuffle SOAR**.
 
 <img width="1911" height="761" alt="image" src="https://github.com/user-attachments/assets/f7688240-db5e-47c7-8f2b-e58b515b8f0a" />
+
 
 
 **Prerequisites for TheHive Installation**
@@ -133,9 +137,11 @@ nano /etc/thehive/application.conf
 
 <img width="1522" height="863" alt="image" src="https://github.com/user-attachments/assets/8ea99246-ba32-459b-8282-9fe78d677da2" />
 
+<img width="1913" height="876" alt="image" src="https://github.com/user-attachments/assets/99d9e9d1-46d4-46ed-a606-f7d39b66f16e" />
 
 
-
+Creating accounts on TheHive
+<img width="1900" height="893" alt="image" src="https://github.com/user-attachments/assets/5f87ae16-eadf-4262-b2aa-6ae9d350fdc2" />
 
 
 
