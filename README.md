@@ -19,8 +19,7 @@ The project aims to demonstrate practical SOC operations by integrating these te
 
 
 ## 2. SOC Lab Infrastructure Design
-**SOC Automation Architecture**
-**Infrastructure Network Diagram**
+**SOC Automation Infrastructure Network Diagram**
 
 <img width="1119" height="644" alt="diagram (1)" src="https://github.com/user-attachments/assets/4957f72a-c3bb-46b0-830e-87cee5be80f9" />
 
@@ -37,10 +36,6 @@ The project aims to demonstrate practical SOC operations by integrating these te
 
 <img width="1692" height="948" alt="image" src="https://github.com/user-attachments/assets/d11774b4-91f8-4ce0-b23d-8a22adf09e0d" />
 
-
-
-**Network Configuration and IP Addressing**
-**Hardware and Software Requirements**
 
 
 ## 3. Wazuh SIEM Deployment and Configuration
@@ -69,20 +64,6 @@ Enable HTTPS traffic from the server firewall for web interface access to the Wa
 **Windows and Linux Agent Deployment**
 <img width="1490" height="380" alt="image" src="https://github.com/user-attachments/assets/b46651f3-7cad-4f8c-8726-e78d748b0592" />
 
-
-**Security Log Collection and Monitoring**
-**Custom Detection Rules and Alert Configuration**
-
-/////////////////////////////////////////
-## 4. Threat Detection and Security Monitoring
-**Brute-Force Attack Detection**
-**Suspicious PowerShell Activity Detection**
-**Unauthorized Access Detection**
-**File Integrity Monitoring (FIM)**
-**Privilege Escalation Detection**
-**Suspicious Network Activity Monitoring**
-
-/////////////////////////////////////////
 
 
 ## 5. TheHive Incident Management Integration
@@ -144,12 +125,6 @@ Creating accounts on TheHive
 <img width="1900" height="893" alt="image" src="https://github.com/user-attachments/assets/5f87ae16-eadf-4262-b2aa-6ae9d350fdc2" />
 
 
-
-
-**API Integration with Shuffle**
-**Automated Security Alert Creation**
-**Incident Classification and Prioritization**
-**Security Case Management and Investigation**
 
 
 ## 6. Shuffle SOAR Deployment and Configuration
