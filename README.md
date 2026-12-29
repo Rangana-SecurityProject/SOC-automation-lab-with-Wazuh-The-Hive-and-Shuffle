@@ -173,8 +173,11 @@ curl -sO https://packages.wazuh.com/production/5.x/installation-assistant/wazuh-
 sudo bash ./wazuh-install-5.0.0.sh -a -id
 
 sudo systemctl status wazuh-manager
+
 sudo systemctl status wazuh-indexer
+
 sudo systemctl status wazuh-dashboard
+
 sudo systemctl status filebeat
 
 sudo systemctl enable wazuh-manager
@@ -186,8 +189,11 @@ sudo systemctl enable wazuh-dashboard
 sudo systemctl enable filebeat
 
 sudo systemctl restart wazuh-manager
+
 sudo systemctl restart wazuh-indexer
+
 sudo systemctl restart wazuh-dashboard
+
 sudo systemctl restart filebeat
 
 <img width="1894" height="877" alt="image" src="https://github.com/user-attachments/assets/2cb2032b-89bd-4bab-a239-c70f024052eb" />
