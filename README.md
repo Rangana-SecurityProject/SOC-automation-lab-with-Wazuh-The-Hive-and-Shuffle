@@ -100,11 +100,11 @@ This architecture supports more controlled access to backend services.
 
 
 
-# 3. Recommended Security Enhancements
+**Recommended Security Enhancements**
 
 The following controls are identified as future improvements and should not be considered fully implemented until verified.
 
-### Network Hardening
+**Network Hardening**
 
 - Restrict all dashboard firewall rules to trusted source IP ranges.
 - Review existing default firewall rules.
@@ -112,7 +112,7 @@ The following controls are identified as future improvements and should not be c
 - Restrict SSH access to authorized administrators.
 - Use private networking for service-to-service communication wherever practical.
 
-### Identity and Access Management
+**Identity and Access Management**
 
 - Replace default application credentials.
 - Implement strong, unique passwords.
@@ -120,7 +120,7 @@ The following controls are identified as future improvements and should not be c
 - Apply role-based access control.
 - Restrict administrative privileges.
 
-### Container Security
+**Container Security**
 
 - Regularly update Docker images.
 - Scan container images for vulnerabilities.
@@ -128,7 +128,7 @@ The following controls are identified as future improvements and should not be c
 - Secure environment files containing API keys and credentials.
 - Monitor container health and resource consumption.
 
-### Monitoring and Incident Response
+**Monitoring and Incident Response**
 
 - Enable appropriate Google Cloud audit logging.
 - Monitor authentication failures and suspicious activity.
@@ -141,7 +141,7 @@ The following controls are identified as future improvements and should not be c
 
 <img width="1119" height="644" alt="diagram (1)" src="https://github.com/user-attachments/assets/4957f72a-c3bb-46b0-830e-87cee5be80f9" />
 
-**Virtual Machine Configuration**
+### Virtual Machine Configuration**
 
 - Created and configured a **Windows Virtual Machine** using **Oracle VirtualBox** to establish a controlled cybersecurity testing environment.
 - Downloaded and installed **Microsoft Sysmon (System Monitor)** to capture detailed Windows system activities and security-related events.
@@ -177,7 +177,7 @@ Enable HTTPS traffic from the server firewall for web interface access to the Wa
 
 
 
-## 5. TheHive Incident Management Integration
+## 4. TheHive Incident Management Integration
 
 
 Configured a cloud-based Linux virtual machine using **Google Cloud Compute Engine** to host **TheHive**, a security incident response platform. The environment is designed to support centralized incident management, alert investigation, case tracking, and automated incident response through integration with **Wazuh SIEM and Shuffle SOAR**.
@@ -191,7 +191,7 @@ Elasticsearch
 Nginx reverse proxy
 TheHive Flow
 
-## Installation
+### Installation
 
 sudo apt update
 
@@ -251,7 +251,7 @@ docker exec nginx nginx -T
 <img width="1920" height="880" alt="image" src="https://github.com/user-attachments/assets/0f911dfb-6f22-4a71-9e08-dd377794d61f" />
 
 
-## 6. Shuffle SOAR Deployment and Configuration
+## 5. Shuffle SOAR Deployment and Configuration
 
 Shuffle is an open-source Security Orchestration, Automation, and Response (SOAR) platform designed to automate security operations by integrating multiple security tools into centralized workflows.
 
@@ -327,15 +327,15 @@ sudo docker restart shuffle-orborus
 <img width="1913" height="887" alt="image" src="https://github.com/user-attachments/assets/ec6d91ea-df9a-4cb2-97e7-ebc25f0af0a3" />
 
 
-## 11. Challenges Encountered and Troubleshooting
+## 6. Challenges Encountered and Troubleshooting
 
 During the deployment of the **SOC Automation Lab using Wazuh SIEM, TheHive, and Google Cloud Platform (GCP)**, I encountered several technical challenges related to cloud infrastructure, SSH authentication, network security, package dependencies, and Java runtime compatibility.
 
- ## Challenges Encountered and Troubleshooting
+ ### Challenges Encountered and Troubleshooting
 
 During the deployment of my **SOC Automation Lab using Wazuh SIEM, TheHive, and Shuffle SOAR on Google Cloud Platform (GCP)**, I encountered several technical challenges involving cloud infrastructure, SSH authentication, Linux package management, Java compatibility, and service configuration.
 
-### 1. SSH Authentication Failure
+**1. SSH Authentication Failure**
 
 **Problem:**
 - Encountered `Permission denied (publickey)` when connecting to Google Cloud virtual machines through Windows PowerShell.
@@ -351,7 +351,7 @@ During the deployment of my **SOC Automation Lab using Wazuh SIEM, TheHive, and 
 
 **Outcome:** Successfully established SSH access to the cloud-hosted Linux server.
 
-### 2. Windows PowerShell Execution Policy Restriction
+**2. Windows PowerShell Execution Policy Restriction**
 
 **Problem:**
 - Encountered a `PSSecurityException` because PowerShell blocked the execution of `gcloud.ps1`.
@@ -361,7 +361,7 @@ During the deployment of my **SOC Automation Lab using Wazuh SIEM, TheHive, and 
 
 **Outcome:** Successfully connected to the Google Cloud VM through Windows PowerShell.
 
-### 3. Wazuh Dashboard HTTPS Configuration
+**3. Wazuh Dashboard HTTPS Configuration**
 
 **Challenge:**
 - Needed to configure HTTPS access to the Wazuh Dashboard hosted on Google Cloud.
@@ -372,7 +372,7 @@ During the deployment of my **SOC Automation Lab using Wazuh SIEM, TheHive, and 
 
 **Outcome:** Established access to the cloud-hosted Wazuh Dashboard.
 
-### 4. TheHive Package Dependency Error
+**4. TheHive Package Dependency Error**
 
 **Problem:**
 - Encountered `Unable to locate package` while installing TheHive dependencies on Debian 13 (Trixie).
@@ -383,7 +383,7 @@ During the deployment of my **SOC Automation Lab using Wazuh SIEM, TheHive, and 
 
 **Outcome:** Successfully completed the initial dependency installation.
 
-### 5. Java Package Availability and Compatibility
+**5. Java Package Availability and Compatibility**
 
 **Problem:**
 - Java was not installed on the Debian 13 virtual machine.
@@ -396,7 +396,7 @@ During the deployment of my **SOC Automation Lab using Wazuh SIEM, TheHive, and 
 
 **Outcome:** Both required Java versions were installed successfully, with default runtime configuration identified as an important requirement for Cassandra.
 
-### 6. Apache Cassandra Repository Configuration
+**6. Apache Cassandra Repository Configuration**
 
 **Challenge:**
 - Needed to configure an external Apache Cassandra repository because the required version was not available through the original package configuration.
@@ -408,7 +408,7 @@ During the deployment of my **SOC Automation Lab using Wazuh SIEM, TheHive, and 
 
 **Outcome:** Successfully configured the repository and identified Cassandra version `4.1.12` as the installation candidate.
 
-### 7. Apache Cassandra Installation and Verification
+**7. Apache Cassandra Installation and Verification**
 
 **Challenge:**
 - Required a compatible Cassandra database to support TheHive incident and case management.
@@ -420,7 +420,7 @@ During the deployment of my **SOC Automation Lab using Wazuh SIEM, TheHive, and 
 
 **Outcome:** Successfully installed Cassandra 4.1.12 and confirmed that the service was running.
 
-### 8. Cassandra Memory Configuration
+**8. Cassandra Memory Configuration**
 
 **Challenge:**
 - Observed Cassandra consuming approximately 4.3 GB of RAM.
@@ -433,7 +433,7 @@ During the deployment of my **SOC Automation Lab using Wazuh SIEM, TheHive, and 
 
 **Status:** Memory requirements were assessed, with final JVM tuning and verification remaining part of the deployment process.
 
-### 9. Elasticsearch Repository Configuration
+**9. Elasticsearch Repository Configuration**
 
 **Problem:**
 - Encountered `Permission denied` when attempting to execute an Elasticsearch APT repository configuration file directly.
@@ -447,7 +447,7 @@ During the deployment of my **SOC Automation Lab using Wazuh SIEM, TheHive, and 
 
 **Outcome:** Improved understanding of Linux configuration files, repository management, and command execution.
 
-### 10. Elasticsearch Service Not Running
+**10. Elasticsearch Service Not Running**
 
 **Problem:**
 - After installing Elasticsearch, the service status showed:
