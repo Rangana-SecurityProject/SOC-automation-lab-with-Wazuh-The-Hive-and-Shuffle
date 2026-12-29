@@ -18,7 +18,7 @@ The project aims to demonstrate practical SOC operations by integrating these te
 
 Security was considered during the deployment of Wazuh, TheHive, and Shuffle. Each platform was hosted on a separate Google Cloud virtual machine, providing infrastructure separation and allowing network access to be managed independently.
 
-### Dedicated Virtual Machines
+**Dedicated Virtual Machines**
 
 The SOC architecture consists of three separate servers:
 
