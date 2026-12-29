@@ -138,7 +138,7 @@ The following controls are identified as future improvements and should not be c
 
 <img width="1119" height="644" alt="diagram (1)" src="https://github.com/user-attachments/assets/4957f72a-c3bb-46b0-830e-87cee5be80f9" />
 
-### Virtual Machine Configuration**
+**Virtual Machine Configuration**
 
 - Created and configured a **Windows Virtual Machine** using **Oracle VirtualBox** to establish a controlled cybersecurity testing environment.
 - Downloaded and installed **Microsoft Sysmon (System Monitor)** to capture detailed Windows system activities and security-related events.
