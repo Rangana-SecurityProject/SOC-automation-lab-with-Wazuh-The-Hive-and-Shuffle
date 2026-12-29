@@ -366,6 +366,18 @@ sudo docker restart shuffle-orborus
 
 wha<img width="1893" height="753" alt="image" src="https://github.com/user-attachments/assets/5fa9f438-03b4-4561-94b5-8fafc67c850b" />
 
+**Generate manual alert for testing**
+
+<img width="1894" height="881" alt="image" src="https://github.com/user-attachments/assets/b4c605ab-8130-4181-bf06-72f36ad7b778" />
+
+**Enable real-time File Integrity Monitoring for automation**
+
+<directories realtime="yes">/var/ossec/soc-fim-lab</directories>
+
+<img width="1886" height="860" alt="image" src="https://github.com/user-attachments/assets/b3d31039-4ba8-4f31-b5af-54342b945fe0" />
+
+
+
 
 ## 6. Challenges Encountered and Troubleshooting
 
