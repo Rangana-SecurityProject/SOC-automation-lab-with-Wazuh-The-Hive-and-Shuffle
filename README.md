@@ -12,12 +12,6 @@ The lab demonstrates how security technologies can be integrated to collect and 
 
 The project aims to demonstrate practical SOC operations by integrating these technologies into an end-to-end security monitoring and incident response environment.
 
-
-**Project Objectives**
-**Scope of the SOC Automation Lab**
-**Technologies and Tools Used**
-
-
 ## 2. SOC Lab Infrastructure Design
 
 ### 2.1 Google Cloud Infrastructure Security
