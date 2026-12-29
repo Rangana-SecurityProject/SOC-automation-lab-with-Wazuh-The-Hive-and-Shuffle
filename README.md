@@ -34,6 +34,9 @@ The SOC architecture consists of three separate servers:
 
 This separation improves infrastructure organization and allows security controls to be applied to individual services.
 
+<img width="1909" height="802" alt="image" src="https://github.com/user-attachments/assets/5720b755-f2ea-4c40-a2be-813ed0f1a2b3" />
+
+
 ### 2.2 Static External IP Configuration
 
 - Provides consistent dashboard access.
@@ -163,17 +166,37 @@ The following controls are identified as future improvements and should not be c
 
 To establish a centralized security monitoring environment, I utilized **Google Cloud Platform (GCP)** to deploy a **Wazuh SIEM server** on a Linux-based virtual machine using Google Compute Engine with 4CPUs and 16GB RAM. This server is designed to collect, analyze, and monitor security events from connected endpoints, enabling real-time threat detection, log analysis, and security incident investigation.
 
-<img width="1908" height="755" alt="image" src="https://github.com/user-attachments/assets/b81c7620-fb89-4ff5-a88a-2c3e7d28c392" />
+**Installation**
 
-(Google cloud CLI installed and SSH key configured to access servers from host machine)
+sudo apt update
 
-<img width="1898" height="626" alt="image" src="https://github.com/user-attachments/assets/39462a37-1b8d-4b4c-8f14-b4de393015b3" />
+sudo apt upgrade -y
 
+sudo apt install -y curl wget
 
-Enable HTTPS traffic from the server firewall for web interface access to the Wazuh server.
+curl -sO https://packages.wazuh.com/production/5.x/installation-assistant/wazuh-install-5.0.0.sh
 
-<img width="1912" height="879" alt="image" src="https://github.com/user-attachments/assets/5209211a-35d6-40c8-8aa1-966903969214" />
+sudo bash ./wazuh-install-5.0.0.sh -a -id
 
+sudo systemctl status wazuh-manager
+sudo systemctl status wazuh-indexer
+sudo systemctl status wazuh-dashboard
+sudo systemctl status filebeat
+
+sudo systemctl enable wazuh-manager
+
+sudo systemctl enable wazuh-indexer
+
+sudo systemctl enable wazuh-dashboard
+
+sudo systemctl enable filebeat
+
+sudo systemctl restart wazuh-manager
+sudo systemctl restart wazuh-indexer
+sudo systemctl restart wazuh-dashboard
+sudo systemctl restart filebeat
+
+<img width="1894" height="877" alt="image" src="https://github.com/user-attachments/assets/2cb2032b-89bd-4bab-a239-c70f024052eb" />
 
 
 
