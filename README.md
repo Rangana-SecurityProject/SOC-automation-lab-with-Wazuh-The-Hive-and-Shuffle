@@ -19,7 +19,125 @@ The project aims to demonstrate practical SOC operations by integrating these te
 
 
 ## 2. SOC Lab Infrastructure Design
-**SOC Automation Infrastructure Network Diagram**
+
+### 2.1 Google Cloud Infrastructure Security
+
+Security was considered during the deployment of Wazuh, TheHive, and Shuffle. Each platform was hosted on a separate Google Cloud virtual machine, providing infrastructure separation and allowing network access to be managed independently.
+
+### Dedicated Virtual Machines
+
+The SOC architecture consists of three separate servers:
+
+- **Wazuh Server:** Security monitoring, log collection, and threat detection.
+- **TheHive Server:** Security alert investigation and incident response management.
+- **Shuffle Server:** Security workflow orchestration and automation.
+
+This separation improves infrastructure organization and allows security controls to be applied to individual services.
+
+### 2.2 Static External IP Configuration
+
+- Provides consistent dashboard access.
+- Reduces connectivity problems after VM restarts.
+- Simplifies firewall and integration configuration.
+- Supports reliable communication between security platforms.
+
+### 2.3 Google Cloud Firewall Configuration
+
+Dedicated ingress firewall rules were configured for the three security dashboards.
+
+| Firewall Rule | Target Server | Protocol | Port |
+|---|---|---|---|
+| allow-wazuh-dashboard | Wazuh | TCP | 443 |
+| allow-thehive-dashboard | TheHive | TCP | 443 |
+| allow-shuffle-dashboard | Shuffle | TCP | 3443 |
+
+These rules allow access to the required web interfaces without relying on a single unrestricted dashboard rule.
+
+### Source IP Restriction
+
+The Shuffle dashboard firewall rule was configured with a specific trusted source IP address with /32 subnet rather than unrestricted access from the internet.
+
+This limits dashboard access to traffic originating from the approved address.
+
+**Security benefits:**
+
+- Reduces unnecessary public exposure.
+- Limits access to authorized network locations.
+- Supports a least-privilege network security approach.
+- Reduces the attack surface of the SOAR environment.
+
+
+### 2.4 Containerized Service Deployment
+
+TheHive and Shuffle were deployed using Docker-based environments.
+
+Containerization provides several operational advantages:
+
+- Separates application services into individual containers.
+- Simplifies application deployment and management.
+- Supports service-level troubleshooting.
+- Enables consistent application configuration.
+- Improves deployment reproducibility.
+
+
+### 2.5 TheHive Reverse Proxy Configuration
+
+TheHive was configured to use Nginx as a reverse proxy.
+
+Nginx routes incoming HTTPS requests to the appropriate internal application services.
+
+The deployment includes:
+
+- TheHive application
+- Cortex
+- Cassandra
+- Elasticsearch
+- Nginx reverse proxy
+
+The reverse proxy provides a centralized HTTPS entry point while allowing application services to communicate using Docker's internal networking.
+
+This architecture supports more controlled access to backend services.
+
+
+
+# 3. Recommended Security Enhancements
+
+The following controls are identified as future improvements and should not be considered fully implemented until verified.
+
+### Network Hardening
+
+- Restrict all dashboard firewall rules to trusted source IP ranges.
+- Review existing default firewall rules.
+- Block unnecessary public access to OpenSearch and application backend ports.
+- Restrict SSH access to authorized administrators.
+- Use private networking for service-to-service communication wherever practical.
+
+### Identity and Access Management
+
+- Replace default application credentials.
+- Implement strong, unique passwords.
+- Enable multifactor authentication where supported.
+- Apply role-based access control.
+- Restrict administrative privileges.
+
+### Container Security
+
+- Regularly update Docker images.
+- Scan container images for vulnerabilities.
+- Avoid unnecessary privileged containers.
+- Secure environment files containing API keys and credentials.
+- Monitor container health and resource consumption.
+
+### Monitoring and Incident Response
+
+- Enable appropriate Google Cloud audit logging.
+- Monitor authentication failures and suspicious activity.
+- Integrate Wazuh alerts with Shuffle workflows.
+- Configure automated incident creation in TheHive.
+- Validate alert delivery and incident response workflows.
+
+---
+
 
 <img width="1119" height="644" alt="diagram (1)" src="https://github.com/user-attachments/assets/4957f72a-c3bb-46b0-830e-87cee5be80f9" />
 
@@ -45,8 +163,6 @@ The project aims to demonstrate practical SOC operations by integrating these te
 
 To establish a centralized security monitoring environment, I utilized **Google Cloud Platform (GCP)** to deploy a **Wazuh SIEM server** on a Linux-based virtual machine using Google Compute Engine with 4CPUs and 16GB RAM. This server is designed to collect, analyze, and monitor security events from connected endpoints, enabling real-time threat detection, log analysis, and security incident investigation.
 
-The deployment provides the foundation for integrating **Wazuh, TheHive, and Shuffle** to build an automated Security Operations Center (SOC) environment.
-
 <img width="1908" height="755" alt="image" src="https://github.com/user-attachments/assets/b81c7620-fb89-4ff5-a88a-2c3e7d28c392" />
 
 (Google cloud CLI installed and SSH key configured to access servers from host machine)
@@ -60,72 +176,25 @@ Enable HTTPS traffic from the server firewall for web interface access to the Wa
 
 
 
-**Wazuh Indexer and Dashboard Configuration**
-**Windows and Linux Agent Deployment**
-<img width="1490" height="380" alt="image" src="https://github.com/user-attachments/assets/b46651f3-7cad-4f8c-8726-e78d748b0592" />
-
-
 
 ## 5. TheHive Incident Management Integration
-**TheHive Installation and Configuration**
 
 
 Configured a cloud-based Linux virtual machine using **Google Cloud Compute Engine** to host **TheHive**, a security incident response platform. The environment is designed to support centralized incident management, alert investigation, case tracking, and automated incident response through integration with **Wazuh SIEM and Shuffle SOAR**.
 
-<img width="1911" height="761" alt="image" src="https://github.com/user-attachments/assets/f7688240-db5e-47c7-8f2b-e58b515b8f0a" />
+The setup included:
 
+TheHive 6
+Cortex
+Cassandra
+Elasticsearch
+Nginx reverse proxy
+TheHive Flow
 
+## Installation
 
-**Prerequisites for TheHive Installation**
-
-- Configured SSH access.
-
-- Installed Debian dependencies.
-
-- Installed Java 11 and Java 17.
-
-- Installed Apache Cassandra 4.1.12.
-
-- Configured Elasticsearch's package repository and installed Elasticsearch.
-
-Configure Cassandra.yml file listen_address, rpc_address and seed_provider to Hive public IP
-
-nano /etc/cassandra/cassandra.yaml 
-<img width="993" height="802" alt="image" src="https://github.com/user-attachments/assets/7a3a9b7c-7c1b-4eab-94aa-28e392b94dcf" />
-
-Configure elasticsearch.yml file and setup network host parameter to Hive Public IP
-nano /etc/elasticsearch/elasticsearch.yml 
-
-<img width="1366" height="863" alt="image" src="https://github.com/user-attachments/assets/1a2359a0-395e-40d8-be6c-a49fae92f065" />
-
-
-<img width="1899" height="836" alt="image" src="https://github.com/user-attachments/assets/3b70f279-f6b2-4438-b1d3-9a4a228f93c5" />
-
-
-Next, configure Hive. Verify access to users and groups to certain file path
-
-<img width="856" height="218" alt="image" src="https://github.com/user-attachments/assets/2a7d906a-1a66-4483-9962-ae806a491626" />
-
-Changing owner to the hive
-
-chown -R thehive:thehive /opt/thp
-<img width="706" height="220" alt="image" src="https://github.com/user-attachments/assets/fd26ccf5-2756-47be-b9ed-9844280bb8cd" />
-
-
-Database and Index configuration
-
-nano /etc/thehive/application.conf 
-
-<img width="1522" height="863" alt="image" src="https://github.com/user-attachments/assets/8ea99246-ba32-459b-8282-9fe78d677da2" />
-
-<img width="1913" height="876" alt="image" src="https://github.com/user-attachments/assets/99d9e9d1-46d4-46ed-a606-f7d39b66f16e" />
-
-
-Creating accounts on TheHive
-<img width="1900" height="893" alt="image" src="https://github.com/user-attachments/assets/5f87ae16-eadf-4262-b2aa-6ae9d350fdc2" />
-
-
-
+sudo apt update
+sudo apt upgrade -y
 
 ## 6. Shuffle SOAR Deployment and Configuration
 
