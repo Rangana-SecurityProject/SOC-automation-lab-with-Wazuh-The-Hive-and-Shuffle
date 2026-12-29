@@ -194,7 +194,62 @@ TheHive Flow
 ## Installation
 
 sudo apt update
+
 sudo apt upgrade -y
+
+**Docker prerequisites** 
+
+sudo apt install -y ca-certificates curl gnupg git
+
+**Install Docker Engine and Docker Compose**
+
+sudo install -m 0755 -d /etc/apt/keyrings
+
+sudo curl -fsSL https://download.docker.com/linux/debian/gpg \ -o /etc/apt/keyrings/docker.asc
+
+
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+
+. /etc/os-release
+
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/debian ${VERSION_CODENAME} stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+
+
+sudo apt update
+
+sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+
+sudo systemctl enable --now docker
+
+sudo docker --version
+
+sudo docker compose version
+
+sudo usermod -aG docker "$USER"
+
+**Start TheHive Docker containers**
+
+docker compose up -d
+
+docker compose ps
+
+docker compose logs --tail=100 thehive
+
+docker compose logs --tail=100 cassandra
+
+docker compose logs --tail=100 elasticsearch
+
+docker compose logs --tail=100 nginx
+
+curl -i http://localhost:9000/thehive
+
+curl -i http://localhost:9001/cortex
+
+docker exec nginx nginx -T
+
+
+<img width="1920" height="880" alt="image" src="https://github.com/user-attachments/assets/0f911dfb-6f22-4a71-9e08-dd377794d61f" />
+
 
 ## 6. Shuffle SOAR Deployment and Configuration
 
@@ -218,52 +273,58 @@ The objective is to automate security alert processing, reduce manual investigat
 | Backend Service Port | TCP 5001 |
 | Container Management | Docker CLI |
 
-**Shuffle SOAR Installation**
-**Webhook Configuration**
-**Wazuh and Shuffle Integration**
-**TheHive and Shuffle API Integration**
-**Automated Workflow Development**
-**Security Alert Enrichment**
+
+**Installation**
+
+sudo apt update
+
+sudo apt upgrade -y
+
+sudo apt install -y curl git ca-certificates gnupg
 
 
-## 7. SOC Automation Playbook Development
-**Automated Brute-Force Attack Response**
-**Suspicious IP Address Reputation Verification**
-**Automated Incident Creation in TheHive**
-**Threat Intelligence Enrichment**
-**Automated Email Notifications**
-**Automated IP Blocking**
-**Incident Escalation and Response Workflows**
+sudo install -m 0755 -d /etc/apt/keyrings
+
+sudo curl -fsSL https://download.docker.com/linux/debian/gpg \ -o /etc/apt/keyrings/docker.asc
+
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+
+. /etc/os-release 
+
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/debian ${VERSION_CODENAME} stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+
+sudo apt update
+
+sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+
+sudo systemctl enable --now docker
+
+sudo docker --version
+
+sudo docker compose version
+
+**Download Shuffle**
+
+git clone https://github.com/Shuffle/Shuffle.git
+
+cd Shuffle
+
+find . -name "docker-compose*.yml" -o -name "docker-compose*.yaml"
+
+sudo docker compose up -d
+
+sudo docker ps
+
+curl -k -I https://localhost:3443
+
+sudo docker restart shuffle-frontend
+
+sudo docker restart shuffle-backend
+
+sudo docker restart shuffle-orborus
 
 
-## 8. End-to-End SOC Automation Workflow
-**Security Event Generation**
-**Log Collection Through Wazuh Agents**
-**Threat Detection and Alert Generation**
-**Alert Forwarding to Shuffle**
-**Automated Threat Intelligence Enrichment**
-**TheHive Incident Creation**
-**Automated Response and Analyst Investigation**
-**Incident Resolution and Case Closure**
-
-## 9. Attack Simulation and Validation
-**Brute-Force Attack Simulation**
-**Failed Login Attempt Testing**
-**Suspicious PowerShell Execution Testing**
-**File Integrity Modification Testing**
-**Alert Detection and Response Validation**
-**Automation Playbook Testing**
-
-
-## 10. SOC Monitoring and Incident Investigation
-**Wazuh Security Dashboard Analysis**
-**Security Alert Investigation**
-**Threat Intelligence Analysis**
-**Incident Timeline Reconstruction**
-**MITRE ATT&CK Technique Mapping**
-**Incident Documentation**
-
-
+<img width="1913" height="887" alt="image" src="https://github.com/user-attachments/assets/ec6d91ea-df9a-4cb2-97e7-ebc25f0af0a3" />
 
 
 ## 11. Challenges Encountered and Troubleshooting
