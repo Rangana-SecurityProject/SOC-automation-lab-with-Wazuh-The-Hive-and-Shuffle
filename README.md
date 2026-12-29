@@ -128,6 +128,27 @@ Creating accounts on TheHive
 
 
 ## 6. Shuffle SOAR Deployment and Configuration
+
+Shuffle is an open-source Security Orchestration, Automation, and Response (SOAR) platform designed to automate security operations by integrating multiple security tools into centralized workflows.
+
+In this project, Shuffle serves as the automation component connecting Wazuh SIEM and TheHive incident response platform and the Shuffle environment was deployed on a dedicated Google Cloud Compute Engine virtual machine.
+
+The objective is to automate security alert processing, reduce manual investigation efforts, and improve incident response efficiency.
+
+| Component | Requirement |
+|---|---|
+| Cloud Provider | Google Cloud Platform (GCP) |
+| Infrastructure | Compute Engine Virtual Machine |
+| Operating System | Linux |
+| Containerization | Docker and Docker Compose |
+| SOAR Platform | Shuffle |
+| Database/Search Engine | OpenSearch |
+| Network | Google Cloud VPC |
+| Dashboard Protocol | HTTPS |
+| Dashboard Port | TCP 3443 |
+| Backend Service Port | TCP 5001 |
+| Container Management | Docker CLI |
+
 **Shuffle SOAR Installation**
 **Webhook Configuration**
 **Wazuh and Shuffle Integration**
