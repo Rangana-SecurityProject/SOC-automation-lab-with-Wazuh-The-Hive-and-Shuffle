@@ -350,6 +350,23 @@ sudo docker restart shuffle-orborus
 <img width="1913" height="887" alt="image" src="https://github.com/user-attachments/assets/ec6d91ea-df9a-4cb2-97e7-ebc25f0af0a3" />
 
 
+**Wazuh to Shuffle SOAR Integration**
+
+**Objective:** Establish automated security alert forwarding between Wazuh SIEM and Shuffle SOAR to support faster threat detection, investigation, and incident response.
+
+**Implementation Steps:**
+
+- **Webhook Configuration:** Created a webhook trigger in Shuffle to receive security alerts from Wazuh.
+- **Private Network Communication:** Configured communication between Wazuh and Shuffle using Google Cloud internal IP addresses.
+- **Connectivity Testing:** Successfully transmitted simulated Wazuh security alerts to Shuffle using HTTP POST requests.
+- **Workflow Troubleshooting:** Resolved Shuffle Orborus connectivity issues by configuring internal Docker networking.
+- **Execution Verification:** Confirmed successful webhook execution and validated the received JSON alert data.
+- **Automatic Alert Forwarding (Pending):** Configure Wazuh's built-in Shuffle integration to automatically forward security alerts.
+- **Incident Automation (Planned):** Integrate Shuffle with TheHive to automate alert enrichment, incident creation, and SOC analyst notifications.
+
+wha<img width="1893" height="753" alt="image" src="https://github.com/user-attachments/assets/5fa9f438-03b4-4561-94b5-8fafc67c850b" />
+
+
 ## 6. Challenges Encountered and Troubleshooting
 
 During the deployment of the **SOC Automation Lab using Wazuh SIEM, TheHive, and Google Cloud Platform (GCP)**, I encountered several technical challenges related to cloud infrastructure, SSH authentication, network security, package dependencies, and Java runtime compatibility.
