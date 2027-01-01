@@ -376,10 +376,109 @@ wha<img width="1893" height="753" alt="image" src="https://github.com/user-attac
 
 <img width="1886" height="860" alt="image" src="https://github.com/user-attachments/assets/b3d31039-4ba8-4f31-b5af-54342b945fe0" />
 
+## 6. Windows Agent Deployment and Security Telemetry Collection
+
+The Windows 10 VirtualBox endpoint was integrated with the Wazuh SIEM to support centralized security monitoring, endpoint visibility, and incident investigation.
+
+<img width="1920" height="650" alt="image" src="https://github.com/user-attachments/assets/2c4d5da0-9416-4710-95f3-99b51dd67bc7" />
+
+
+**Completed configuration:**
+- Installed and enrolled the Windows Wazuh agent.
+- Established secure, source-restricted network connectivity to the Wazuh Manager hosted on Google Cloud.
+- Verified the agent's Active status in the Wazuh Dashboard.
+- Confirmed Sysmon64 was running.
+- Configured Wazuh to monitor the `Microsoft-Windows-Sysmon/Operational` event channel.
+
+**Planned telemetry generation and investigation:**
+1. Process creation and execution monitoring.
+2. Network connection monitoring.
+3. File creation monitoring.
+4. Windows Registry modification monitoring.
+5. DNS query monitoring.
+6. Process access monitoring.
+7. PowerShell execution monitoring.
+8. Successful authentication monitoring.
+9. Failed authentication monitoring.
+10. User account creation monitoring.
+
+**Objective:** Generate controlled Windows security events, verify their collection in Wazuh, investigate relevant activity, and evaluate automated alert handling through Shuffle SOAR and TheHive.
+
+
+**1. Process creation and execution monitoring. Sysmon Event ID 1**
+
+Validate Windows process creation telemetry collection and investigate process execution using Sysmon and Wazuh.
+
+
+Test performed:
+
+- Executed Start-Process notepad.exe in Windows PowerShell.
+- Confirmed Sysmon Event ID 1 in the Windows Operational event log.
+- Verified that the Wazuh agent forwarded the event to the Wazuh Manager.
+- Retrieved the recorded event from archives.json.
+
+
+Investigation findings:
+
+- Executed process: notepad.exe
+- Parent process: powershell.exe
+- Endpoint: Windows-10-test
+- Sysmon Event ID: 1
+- Event collection: Successful
 
 
 
-## 6. Challenges Encountered and Troubleshooting
+<img width="1874" height="628" alt="image" src="https://github.com/user-attachments/assets/4950fcea-a932-497e-85f3-09bfccd910f8" />
+
+<img width="934" height="300" alt="image" src="https://github.com/user-attachments/assets/78042bf2-092c-462d-a411-cb6089d1915f" />
+
+
+Investigation Findings:
+Sysmon Event ID 1 captured the execution of notepad.exe initiated through Windows PowerShell on the Windows-10-test endpoint. The event recorded the executable path, command line, and parent process (powershell.exe). Wazuh Agent 001 successfully forwarded the telemetry to the Wazuh Manager, where it was verified in archives.json. The activity was classified as expected lab behavior, and no corresponding security alert was observed in Wazuh Threat Hunting.
+
+
+
+**2. Network connection monitoring. Sysmon Event ID 3**
+
+Objective: Monitor outbound network connections and investigate the process, source IP, destination IP, port, and protocol using Sysmon and Wazuh.
+Test performed:
+
+1. Executed Test-NetConnection 1.1.1.1 -Port 443 on the Windows 10 VirtualBox VM.
+2. Confirmed Sysmon Event ID 3 in Windows Event Logs.
+3. Verified that Wazuh received and archived the event in /var/ossec/logs/archives/archives.json.
+4. Examined the process and network connection metadata.
+
+
+<img width="1283" height="391" alt="image" src="https://github.com/user-attachments/assets/553b8b0a-c37b-4a4c-804f-83e41827c62d" />
+
+<img width="1320" height="516" alt="image" src="https://github.com/user-attachments/assets/16e2a407-2ec7-45c3-864f-a1e1912a1741" />
+
+
+Investigation Findings:
+Sysmon Event ID 3 recorded an outbound TCP connection initiated by powershell.exe from 10.0.2.15:49754 to 1.1.1.1:443. The event was successfully collected by Wazuh Agent 001 and archived in the Wazuh Manager's archives.json file. Investigation confirmed that the connection matched the controlled Test-NetConnection command. The activity was assessed as legitimate network testing, with no evidence of malicious behavior.
+
+
+**3. File creation monitoring. Sysmon Event ID 11**
+
+Objective: Validate Windows file creation monitoring using Sysmon and Wazuh SIEM.
+Test performed:
+
+1. Created a harmless text file in the Windows Downloads directory using PowerShell.
+2. Verified Sysmon Event ID 11 in Windows Event Logs.
+3. Confirmed successful ingestion and archiving in the Wazuh Manager.
+4. Investigated the creating process, target filename, and user account
+
+<img width="1053" height="374" alt="image" src="https://github.com/user-attachments/assets/8f869d86-f9a7-42b1-a530-3f63a4c089c6" />
+
+<img width="1084" height="387" alt="image" src="https://github.com/user-attachments/assets/ec1c9bc3-1c91-4b9d-a1f7-18106ab61d88" />
+
+
+Investigation Findings:
+Sysmon Event ID 11 recorded the creation of C:\Users\User1\Downloads\sysmon-file-test.txt by powershell.exe, executed under DESKTOP-FIP88AS\User1. Wazuh Agent 001 successfully forwarded the event to the Wazuh Manager, where it was confirmed in archives.json. The file creation matched the controlled PowerShell test and was classified as expected, benign activity. A corresponding Wazuh security alert was not confirmed.
+
+
+
+## 7. Challenges Encountered and Troubleshooting
 
 During the deployment of the **SOC Automation Lab using Wazuh SIEM, TheHive, and Google Cloud Platform (GCP)**, I encountered several technical challenges related to cloud infrastructure, SSH authentication, network security, package dependencies, and Java runtime compatibility.
 
