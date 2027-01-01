@@ -476,6 +476,17 @@ Test performed:
 Investigation Findings:
 Sysmon Event ID 11 recorded the creation of C:\Users\User1\Downloads\sysmon-file-test.txt by powershell.exe, executed under DESKTOP-FIP88AS\User1. Wazuh Agent 001 successfully forwarded the event to the Wazuh Manager, where it was confirmed in archives.json. The file creation matched the controlled PowerShell test and was classified as expected, benign activity. A corresponding Wazuh security alert was not confirmed.
 
+**4. Windows Registry modification monitoring. Sysmon Event ID 12/13**
+
+Windows Registry monitoring using Sysmon Event IDs 12 and 13. A controlled registry key creation was successfully recorded and verified in Wazuh, while a registry value modification was confirmed locally in Sysmon. The test highlighted the importance of tuning monitoring rules for effective security visibility.
+
+<img width="936" height="385" alt="image" src="https://github.com/user-attachments/assets/c06e517f-9a90-44b0-ae55-ad3cc1fb6b76" />
+
+<img width="1411" height="388" alt="image" src="https://github.com/user-attachments/assets/0e36c725-8912-44d2-b5cc-82396d77081e" />
+
+
+Investigation Findings:
+Sysmon Event ID 12 successfully captured the creation of the registry key HKCU\Software\SOC-Lab\RegistryTest02 by powershell.exe on the Windows-10-test endpoint. The event was collected by Wazuh Agent 001 and verified in the Wazuh Manager's archives.json file.
 
 
 ## 7. Challenges Encountered and Troubleshooting
