@@ -52,7 +52,7 @@ These rules allow access to the required web interfaces without relying on a sin
 
 ### Source IP Restriction
 
-The Shuffle dashboard firewall rule was configured with a specific trusted source IP address with /32 subnet rather than unrestricted access from the internet.
+Dashboards' firewall rule was configured with a specific trusted source IP address with /32 subnet rather than unrestricted access from the internet.
 
 This limits dashboard access to traffic originating from the approved address.
 
