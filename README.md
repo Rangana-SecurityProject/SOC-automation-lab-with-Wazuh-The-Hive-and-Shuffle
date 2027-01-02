@@ -381,11 +381,7 @@ sudo docker restart shuffle-orborus
 
 <img width="1915" height="878" alt="image" src="https://github.com/user-attachments/assets/2fce8874-6bb1-43b9-99e3-69bc748b0f65" />
 
-  
 
-**Generate manual alert for testing**
-
-<img width="1894" height="881" alt="image" src="https://github.com/user-attachments/assets/b4c605ab-8130-4181-bf06-72f36ad7b778" />
 
 **Enable real-time File Integrity Monitoring for automation**
 
