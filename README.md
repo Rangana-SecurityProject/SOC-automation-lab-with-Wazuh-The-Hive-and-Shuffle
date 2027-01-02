@@ -383,12 +383,6 @@ sudo docker restart shuffle-orborus
 
 
 
-**Enable real-time File Integrity Monitoring for automation**
-
-<directories realtime="yes">/var/ossec/soc-fim-lab</directories>
-
-<img width="1886" height="860" alt="image" src="https://github.com/user-attachments/assets/b3d31039-4ba8-4f31-b5af-54342b945fe0" />
-
 ## 6. Windows Agent Deployment and Security Telemetry Collection
 
 The Windows 10 VirtualBox endpoint was integrated with the Wazuh SIEM to support centralized security monitoring, endpoint visibility, and incident investigation.
