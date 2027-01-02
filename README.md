@@ -387,7 +387,8 @@ sudo docker restart shuffle-orborus
 
 The Windows 10 VirtualBox endpoint was integrated with the Wazuh SIEM to support centralized security monitoring, endpoint visibility, and incident investigation.
 
-<img width="1920" height="650" alt="image" src="https://github.com/user-attachments/assets/2c4d5da0-9416-4710-95f3-99b51dd67bc7" />
+<img width="1918" height="611" alt="image" src="https://github.com/user-attachments/assets/29dc188b-e233-4a0e-97f7-d1f1e9ab4dbc" />
+
 
 
 **Completed configuration:**
