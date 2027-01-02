@@ -103,7 +103,6 @@ The following controls are identified as future improvements and should not be c
 
 **Network Hardening**
 
-- Restrict all dashboard firewall rules to trusted source IP ranges.
 - Review existing default firewall rules.
 - Block unnecessary public access to OpenSearch and application backend ports.
 - Restrict SSH access to authorized administrators.
@@ -361,10 +360,28 @@ sudo docker restart shuffle-orborus
 - **Connectivity Testing:** Successfully transmitted simulated Wazuh security alerts to Shuffle using HTTP POST requests.
 - **Workflow Troubleshooting:** Resolved Shuffle Orborus connectivity issues by configuring internal Docker networking.
 - **Execution Verification:** Confirmed successful webhook execution and validated the received JSON alert data.
-- **Automatic Alert Forwarding (Pending):** Configure Wazuh's built-in Shuffle integration to automatically forward security alerts.
-- **Incident Automation (Planned):** Integrate Shuffle with TheHive to automate alert enrichment, incident creation, and SOC analyst notifications.
+- **Automatic Alert Forwarding :** Configure Wazuh's built-in Shuffle integration to automatically forward security alerts.
+- **Incident Automation :** Integrate Shuffle with TheHive to automate alert enrichment, incident creation, and SOC analyst notifications.
 
-wha<img width="1893" height="753" alt="image" src="https://github.com/user-attachments/assets/5fa9f438-03b4-4561-94b5-8fafc67c850b" />
+<img width="1893" height="753" alt="image" src="https://github.com/user-attachments/assets/5fa9f438-03b4-4561-94b5-8fafc67c850b" />
+
+**Shuffle SOAR to TheHive Integration**
+
+**Objective:** Establish automated security alert forwarding between Shuffle SOAR and TheHive to support centralized alert management, faster security investigations, and efficient incident response.
+
+**Implementation Steps:**
+
+- **TheHive API Configuration:** Configured API authentication to enable secure communication between Shuffle SOAR and TheHive.
+- **TheHive Application Integration:** Added and configured the TheHive application within the Shuffle automation workflow.
+- **Alert Creation Automation:** Configured the `post_create_alert` action to automatically create security alerts in TheHive.
+- **Alert Data Mapping:** Mapped Wazuh alert details, including event title, description, severity, source reference, and classification tags, to TheHive alert fields.
+- **Connectivity Testing:** Verified communication between Shuffle and TheHive through successful API requests.
+- **Workflow Execution Verification:** Generated controlled Wazuh file integrity monitoring alerts and confirmed successful execution of the Shuffle workflow.
+- **TheHive Alert Verification:** Confirmed that TheHive returned HTTP status code `201 (Created)` and successfully received the generated security alerts.
+
+<img width="1915" height="878" alt="image" src="https://github.com/user-attachments/assets/2fce8874-6bb1-43b9-99e3-69bc748b0f65" />
+
+  
 
 **Generate manual alert for testing**
 
